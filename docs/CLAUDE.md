@@ -30,6 +30,7 @@ Write code the way an experienced student developer would: minimal, direct, and 
 - If something extra is genuinely needed (security, a real edge case, a spec requirement), mention it in one line and wait for approval instead of adding it silently.
 - After writing, review once and cut anything unnecessary.
 - Spec business rules (R1 to R4, ST7, deactivated/blacklisted checks) are required logic, not "extra".
+- Keep the project simple (D-049): short code, no over-engineered structure or layers. The UI must still be good and appealing (Bootstrap plus one small style.css).
 
 ## Automation (D-037 to D-041)
 Private repo `P-Jiten-2005/trekking-management-application-v2` (D-044). The repo's `docs/` is the source of truth (D-039); the Project mirrors it under claude/ (frontend.md and backend.md at the Project root). A scheduled Claude check every 2 h follows `AUTOMATION.md`: it builds the next milestone from plan.md, tests it, commits, mirrors docs, and alerts. It never builds past a milestone that is not Reviewed.

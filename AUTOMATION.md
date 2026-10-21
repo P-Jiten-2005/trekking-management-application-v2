@@ -27,6 +27,7 @@ Read before deciding or writing anything: `docs/CLAUDE.md` (working rules and CO
 - Stack only: Flask, Vue (local copies, no CLI, no router), Bootstrap, SQLite (plain sqlite3), Redis, Celery. Allowed extras: werkzeug.security, smtplib, csv, and the stdlib. No other library, ever. If one seems needed, case A.
 - Follow the CODE STYLE in `docs/CLAUDE.md` word for word: smallest code that works, no abstractions used once, comments only for a non-obvious why, error handling only at real boundaries, no decorative output, domain names, change only what is needed in existing files, review once and cut. Anything extra that seems genuinely needed (security, real edge case, spec rule) goes to the owner as a one-line question (case A), not into the code.
 - Spec business rules (R1 to R4, ST7, deactivated/blacklisted checks) are required, not extra.
+- Keep it small (D-049): follow the "Planned shape" in docs/backend.md and docs/frontend.md, no extra files, folders or layers. UI must look good: Bootstrap plus the one style.css, following the UI rules in docs/frontend.md.
 - Tests: stdlib `unittest` plus Flask's test client, file `backend/test_<area>.py`, temp database via `config.DB_PATH` (D-046). Redis through `unittest.mock`; Celery with `task_always_eager`. Run `python -m unittest` in `backend/` and read the output. Never claim a test passed without running it. The sandbox cannot drive a browser, so UI behaviour goes in the alert as a local check.
 - Commit message: `M<n>: <milestone name>` plus a short list of files.
 

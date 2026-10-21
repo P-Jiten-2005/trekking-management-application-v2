@@ -36,6 +36,7 @@ Read before deciding or writing anything: `docs/CLAUDE.md` (working rules and CO
 - `docs/features/<feature>.md`: scope, decisions used, every file and function in plain words and why it exists, tests, how to check locally, changes, open questions, 3 viva questions with answers.
 - `docs/api-spec.md`: every new or changed endpoint (method, path, role, request, response, frontend file that calls it, backend route and service).
 - `docs/backend.md` / `docs/frontend.md` "Built so far" tables, and the file index in `docs/CLAUDE.md`.
+- `docs/how-it-works.md` (plain-language tour) and `README.md` (run commands, e.g. Redis and Celery from M10).
 - `docs/requirements-checklist.md` statuses. `docs/decisions.md`: implementation details you chose, marked "(Auto)", user may veto. `docs/sessions.md`: one entry per built milestone.
 - Never claim anything the tests and code do not show.
 

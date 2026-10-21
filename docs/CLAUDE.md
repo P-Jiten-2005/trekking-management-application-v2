@@ -50,11 +50,15 @@ Repo paths. Project mirror: `docs/<name>.md` -> `claude/<name>.md`, `docs/featur
 | docs/db-schema.md | Tables, columns, indexes, relations (approved D-036, built M1) | created |
 | prd.md | What the app must do and why | dropped (D-043) |
 | architecture.md | How the pieces fit together | dropped (D-043) |
-| docs/api-spec.md | Every endpoint, and where it is used (frontend file, backend route and service). Written per milestone from M2 | not created (no endpoints yet) |
-| docs/frontend.md | Vue breakdown. "Built so far" section is current; draft below is outdated | partly current |
-| docs/backend.md | Flask breakdown. "Built so far" section is current (M1 files); draft below is outdated | partly current |
+| docs/api-spec.md | Every endpoint, role, request, response, frontend caller, backend function | created (M2) |
+| docs/frontend.md | Vue files built so far, planned shape (D-050), UI rules (D-049) | current |
+| docs/backend.md | Backend files built so far, planned shape (D-050) | current |
 | docs/features/project-setup.md | M1: scope, files explained, tests, viva questions | created |
+| docs/features/authentication.md | M2: scope, files explained, tests, viva questions | created |
+| docs/how-it-works.md | Plain-language tour of how the pieces connect and why (D-050, 46C) | created |
+| README.md | How to install, run and test (repo root, D-050, 46C) | created |
 | AUTOMATION.md | Rulebook every scheduled run reads (repo root) | created |
 | AUTOMATION_LOG.md | One line per scheduled run (repo root) | created |
-| backend/config.py, db.py, init_db.py, app.py, test_init_db.py, requirements.txt | M1 code (see backend.md) | created |
+| backend/config.py, db.py, init_db.py, app.py, auth.py, test_init_db.py, test_auth.py, requirements.txt | Backend code (see backend.md) | created |
+| backend/templates/index.html, backend/static/ (app.js, style.css, views/, vendor/) | Frontend code (see frontend.md) | created |
 | .gitignore | Ignores trekking.db and __pycache__ | created |

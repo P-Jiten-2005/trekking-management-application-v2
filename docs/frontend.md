@@ -1,19 +1,23 @@
 # frontend.md — Vue Frontend Breakdown (Trekking Management App V2)
 
 ## Built so far
-Nothing yet. The frontend starts in M2 (login and register).
+| File | Milestone | Purpose |
+|---|---|---|
+| `backend/templates/index.html` | M2 | The only Jinja2 page: loads Bootstrap, Vue, style.css and the view files |
+| `backend/static/vendor/` | M2 | Local copies: Vue 3.5.13 (`vue.global.prod.js`), Bootstrap 5.3.3 (`bootstrap.min.css`, `bootstrap.bundle.min.js`) (D-024) |
+| `backend/static/style.css` | M2 | Theme: forest green and sunrise orange, mountain banner drawn with inline SVG, auth card |
+| `backend/static/app.js` | M2 | `api()` fetch helper (adds the token), the root Vue app, the hash view switcher `route()` (D-021), navbar with logout |
+| `backend/static/views/login.js` | M2 | Login form, emits `logged-in` with the token |
+| `backend/static/views/register.js` | M2 | Trekker sign-up form |
+| `backend/static/views/home.js` | M2 | Welcome banner per role; checks the token with `/api/me` and logs out if it is rejected. Placeholder until the role dashboards (M3 onwards) |
 
 The old draft (Vue CLI, Vue Router, about 50 components) was removed on 2026-10-21 (D-049): it broke D-006/D-021 and was over-engineered.
 
-## Planned shape (proposed, Q-048)
+## Planned shape (approved, D-050)
 Served by Flask from `backend/templates/` and `backend/static/`. No build step.
 
 | File | Holds |
 |---|---|
-| `templates/index.html` | The only Jinja2 page (entry point): loads local Bootstrap and Vue, `style.css`, `app.js` |
-| `static/vendor/` | Local copies of Vue and Bootstrap (D-024) |
-| `static/style.css` | A small theme on top of Bootstrap: colours, fonts, card look (D-049) |
-| `static/app.js` | Root Vue app: login state, the `fetch` call with the token, the hash view switcher (D-021), navbar |
 | `static/views/*.js` | One file per screen (login, register, admin, staff, user dashboards and their pages), each a plain object with a template string |
 
 No shared component library up front. A piece of UI becomes its own component only once two screens need it.

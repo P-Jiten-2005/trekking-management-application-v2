@@ -1,0 +1,67 @@
+:root {
+  --brand: #1f6f50;
+  --brand-dark: #16523b;
+  --sunrise: #f28c38;
+}
+
+body {
+  background: #f4f6f3;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.brand {
+  color: var(--brand);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--brand);
+}
+
+.btn-brand {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-brand:hover,
+.btn-brand:focus {
+  background: var(--brand-dark);
+  border-color: var(--brand-dark);
+  color: #fff;
+}
+
+.form-control:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 0.2rem rgba(31, 111, 80, 0.2);
+}
+
+/* Sky gradient with a mountain silhouette drawn by an inline SVG, so no image file is needed */
+.auth-page,
+.hero {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath fill='%2316523b' fill-opacity='.55' d='M0 260 240 120l160 110 220-170 260 200 200-120 360 180v20H0z'/%3E%3Cpath fill='%230f3a2a' d='M0 300 180 200l200 90 260-150 240 160 220-90 340 110v0H0z'/%3E%3C/svg%3E") bottom / 100% 45% no-repeat,
+    linear-gradient(160deg, #ffd8a8 0%, #f28c38 35%, #1f6f50 100%);
+}
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 1rem;
+}
+
+.hero {
+  color: #fff;
+  min-height: 220px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.25);
+}

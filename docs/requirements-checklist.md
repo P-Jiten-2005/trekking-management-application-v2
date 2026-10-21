@@ -5,10 +5,10 @@ Every requirement from `problem-statement.md`. Mandatory unless the spec marks i
 ## Stack and rules
 | ID | Requirement | Type | Status | Notes |
 |---|---|---|---|---|
-| S1 | Flask for the API | Mandatory | in progress | M1: Flask app created; API from M2 |
-| S2 | VueJS for the UI (CLI only if required) | Mandatory | not started | D-006: CDN, no router, no .vue files; D-021: hash view switcher |
-| S3 | Jinja2 only for the entry point, not for UI | Mandatory | not started | Check monthly_report.html (email body) against this |
-| S4 | Bootstrap only, no other CSS framework | Mandatory | not started | |
+| S1 | Flask for the API | Mandatory | in progress | M2: first API routes |
+| S2 | VueJS for the UI (CLI only if required) | Mandatory | in progress | D-006: CDN, no router, no .vue files; D-021: hash view switcher |
+| S3 | Jinja2 only for the entry point, not for UI | Mandatory | in progress | Check monthly_report.html (email body) against this |
+| S4 | Bootstrap only, no other CSS framework | Mandatory | in progress | |
 | S5 | SQLite only | Mandatory | tested | D-015: plain sqlite3; M1 |
 | S6 | Redis for caching | Mandatory | not started | |
 | S7 | Redis and Celery for batch jobs | Mandatory | not started | |
@@ -19,11 +19,11 @@ Every requirement from `problem-statement.md`. Mandatory unless the spec marks i
 ## Authentication
 | ID | Requirement | Type | Status | Notes |
 |---|---|---|---|---|
-| A1 | Users can register and log in | Mandatory | not started | |
-| A2 | Admin and staff log in only, no registration | Mandatory | not started | |
+| A1 | Users can register and log in | Mandatory | tested | M2: register and login |
+| A2 | Admin and staff log in only, no registration | Mandatory | tested | M2: register always creates role 'user'; admin/staff only log in |
 | A3 | Exactly one Admin, created in code | Mandatory | tested | M1: one_admin index plus INSERT OR IGNORE (D-047) |
-| A4 | Role-based access control (session, token or JWT) | Mandatory | not started | D-013: JWT; D-042: stdlib HS256 |
-| A5 | Unified user model for all roles | Mandatory | in progress | M1: single users table with role column; used from M2 |
+| A4 | Role-based access control (session, token or JWT) | Mandatory | tested | M2: stdlib HS256 JWT, login_required(role), status checked every request |
+| A5 | Unified user model for all roles | Mandatory | tested | M2: one users table, role column read by login_required |
 
 ## Admin
 | ID | Requirement | Type | Status | Notes |
@@ -54,8 +54,8 @@ Every requirement from `problem-statement.md`. Mandatory unless the spec marks i
 ## User (trekker)
 | ID | Requirement | Type | Status | Notes |
 |---|---|---|---|---|
-| U1 | Self-register | Mandatory | not started | |
-| U2 | Log in | Mandatory | not started | |
+| U1 | Self-register | Mandatory | tested | M2 |
+| U2 | Log in | Mandatory | tested | M2 |
 | U3 | Edit profile | Mandatory | not started | D-031: name and phone |
 | U4 | Dashboard: available treks, booked treks, trek status | Mandatory | not started | |
 | U5 | View approved/open treks | Mandatory | not started | |

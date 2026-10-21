@@ -2,6 +2,18 @@
 
 One entry per session, newest first. Each entry: what was done, files changed, decisions, open questions, next step.
 
+## Session 3: 2026-10-21
+**Done**
+- Recorded the owner's answers (D-050): reviewed M1, reviews reported in chat (43A), keep SQLite, README plus how-it-works, 24 h token, simple file shape. Windows 11 (D-048). Keep-it-simple rule (D-049): over-engineered drafts removed from backend.md and frontend.md.
+- Built M2 (authentication): auth.py (stdlib JWT, login_required, register, login, me), index.html, app.js, style.css, login/register/home views, local Vue 3.5.13 and Bootstrap 5.3.3. 16 tests pass (6 M1 + 10 M2); browser flow checked in headless Chromium, desktop and phone width.
+- Created api-spec.md, features/authentication.md, how-it-works.md, README.md.
+
+**Files changed:** backend (app.py, config.py, new auth.py, test_auth.py, templates/, static/), docs (decisions, open-questions, plan, requirements-checklist, backend, frontend, CLAUDE, api-spec, how-it-works, features/authentication), README.md, AUTOMATION.md.
+
+**Open questions:** Q-042 (Redis on your machine), Q-044 (public repos).
+
+**Next step:** Review M2 (features/authentication.md, auth.py, app.js, run it), then say "reviewed M2". The next scheduled run then builds M3 (Admin treks).
+
 ## Session 2: 2026-10-20 to 2026-10-21
 **Done**
 - Answered all schema questions; db-schema.md written and approved (D-026 to D-036).

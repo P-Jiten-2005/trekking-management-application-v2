@@ -39,3 +39,14 @@ Built in `backend/admin.py`. All need role admin: no token gives 401, another ro
 | `POST /api/admin/treks/<id>/assign` | `{staff_id}` | 200 `{message}`; replaces any earlier assignment, no unassign | 400 `Only a staff member can be assigned to a trek`, 404 `Trek or staff member not found` | `AdminTreksView.assign()` | `assign_trek()` |
 
 Changed in M4: `GET /api/admin/treks` also returns `staff_name` for each trek (null when no staff is assigned). Backend `list_treks()`.
+
+## Approved for M5, not built yet (D-066)
+
+Backend for all four: new `backend/user.py`. All need role user: no token gives 401, admin or staff gives 403. Exact function names, frontend callers and error messages are filled in when M5 is built.
+
+| Method and path | Request | Success | Errors |
+|---|---|---|---|
+| `GET /api/user/treks` | none | 200 `{treks: [...]}`: treks with status Open, with `available_slots` and `duration_days` | none |
+| `POST /api/user/treks/<id>/book` | none | 201 `{message}`; inserts a Booked booking inside one `BEGIN IMMEDIATE` transaction | 404 no such trek, 400 trek not Open (R2), 409 already booked (R3), 409 trek full (R1) |
+| `POST /api/user/bookings/<id>/cancel` | none | 200 `{message}`; the row stays, status becomes Cancelled (R4) | 404 not found or not yours, 400 not Booked |
+| `GET /api/user/bookings` | none | 200 `{bookings: [...]}`: all the caller's bookings with trek name, location, dates, booking status and booking date, newest first | none |

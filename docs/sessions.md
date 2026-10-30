@@ -11,12 +11,14 @@ One entry per session, newest first. Each entry: what was done, files changed, d
 - Found and fixed one layout issue during the browser check: the trek action buttons forced the table wider at desktop width, hiding Delete. The action cell now wraps.
 - Wrote features/staff.md. Updated api-spec (M4 built, function names, callers, exact messages), backend, frontend, CLAUDE index, requirements-checklist (AD3, AD4, AD5, ST1 tested; AD6 in progress), decisions (D-065), plan (M4 done, Reviewed no).
 - Did not build deactivate or blacklist (M8), unassign, password reset, the staff dashboard, or anything from M5.
+- Independent check of the branch: 35 tests pass. Two small API-only gaps noted for the M14 validation pass (O5, O6): a number sent as the staff email or password gives a 500, and an email without an @ is accepted (the browser field blocks it).
+- The owner ran the 35 tests on their machine and said "reviewed M4" (2026-10-30); plan.md updated.
 
 **Files changed:** backend/admin.py, backend/test_staff.py (new), backend/test_admin.py, backend/static/app.js, backend/static/views/admin_sidebar.js (new), backend/static/views/admin_staff.js (new), backend/static/views/admin_treks.js, backend/static/views/home.js, backend/templates/index.html, docs (api-spec, backend, frontend, CLAUDE, requirements-checklist, decisions, plan, sessions, features/staff, AUTOMATION_LOG).
 
 **Open questions:** none new.
 
-**Next step:** Review M4 (features/staff.md, admin.py staff routes, admin_staff.js, run it), then say "reviewed M4". The next batch item is M5 (booking); its endpoints still need your confirmation (plan.md says so).
+**Next step:** M5 (booking), the second item of batch 1. Its endpoints and rules need the owner's confirmation first (five proposals asked in chat). Merge `m4-staff` into main and push if not done yet.
 
 ## Session 4: 2026-10-30
 **Done**

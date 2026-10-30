@@ -64,7 +64,7 @@ def login_required(role=None):
 
 @auth_bp.post("/api/register")
 def register():
-    form = request.get_json()
+    form = request.get_json(silent=True) or {}
     if not form.get("name") or not form.get("email") or not form.get("password"):
         return jsonify(error="Name, email and password are required"), 400
     conn = get_db()
@@ -83,7 +83,9 @@ def register():
 
 @auth_bp.post("/api/login")
 def login():
-    form = request.get_json()
+    form = request.get_json(silent=True) or {}
+    if not form.get("email") or not form.get("password"):
+        return jsonify(error="Email and password are required"), 400
     conn = get_db()
     conn.row_factory = sqlite3.Row
     user = conn.execute("SELECT * FROM users WHERE email = ?", ((form.get("email") or "").lower(),)).fetchone()

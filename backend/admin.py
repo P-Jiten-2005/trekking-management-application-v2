@@ -24,6 +24,8 @@ def check_trek(form):
         end = date.fromisoformat(form["end_date"])
     except (TypeError, ValueError):
         raise ValueError("Dates must be in YYYY-MM-DD form")
+    if start.isoformat() != form["start_date"] or end.isoformat() != form["end_date"]:
+        raise ValueError("Dates must be in YYYY-MM-DD form")
     if end < start:
         raise ValueError("End date cannot be before start date")
 
@@ -48,7 +50,7 @@ def list_treks():
 @admin_bp.post("/api/admin/treks")
 @login_required("admin")
 def create_trek():
-    form = request.get_json()
+    form = request.get_json(silent=True) or {}
     try:
         check_trek(form)
     except ValueError as error:
@@ -66,7 +68,7 @@ def create_trek():
 @admin_bp.put("/api/admin/treks/<int:trek_id>")
 @login_required("admin")
 def update_trek(trek_id):
-    form = request.get_json()
+    form = request.get_json(silent=True) or {}
     try:
         check_trek(form)
     except ValueError as error:

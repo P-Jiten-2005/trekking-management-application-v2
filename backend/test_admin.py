@@ -50,6 +50,9 @@ class AdminTreksTest(unittest.TestCase):
         self.assertEqual(self.client.get("/api/admin/treks", headers=headers).status_code, 403)
         self.assertEqual(self.client.post("/api/admin/treks", json=self.trek(), headers=headers).status_code, 403)
 
+    def test_empty_body_gives_400(self):
+        self.assertEqual(self.client.post("/api/admin/treks", headers=self.admin).status_code, 400)
+
     def test_create_starts_pending_with_slots_and_duration(self):
         self.assertEqual(self.create().status_code, 201)
         trek = self.list_treks()[0]
@@ -99,6 +102,7 @@ class AdminTreksTest(unittest.TestCase):
         cases = [
             self.trek(start_date="2026-12-05", end_date="2026-12-01"),
             self.trek(start_date="01-12-2026"),
+            self.trek(start_date="20261201"),
             self.trek(difficulty="Extreme"),
             self.trek(total_slots=-1),
             no_name,

@@ -57,6 +57,7 @@ Open http://127.0.0.1:5000, log in as admin@trek.local / admin123, click Manage 
 
 ## Changes
 - 2026-10-30: built.
+- 2026-10-30: fix (D-058): an empty or non-JSON body gives 400 instead of a 500; trek dates must be exactly `YYYY-MM-DD`, so `20261201` is rejected. Tests now 25 pass (2 new: empty body for admin create, register and login).
 
 ## Open questions
 None. The "lowering total_slots below active bookings" check is deliberately not built (D-053).
@@ -65,3 +66,4 @@ None. The "lowering total_slots below active bookings" check is deliberately not
 1. **Why is `available_slots` calculated in the query instead of stored in the treks table?** Storing it would mean updating it on every booking, cancellation and slot change, and one missed update would give the wrong number. Computing it from the bookings table each time (D-022) means the bookings are the only source of truth. The cost is one subquery per row, which is fine at this size.
 2. **How does the app stop an Admin deleting a trek that has bookings, and why does it count cancelled bookings too?** `delete_trek` counts every row in `bookings` for that trek before deleting. If there is any, it returns 409 and deletes nothing. Cancelled rows count too because they are the booking history (R4): the foreign key would refuse the delete anyway, so the check gives a clear message instead of a database error (D-030).
 3. **Why does approve give 400 the second time, and why is that not the same as "trek not found"?** The route reads the current status first. Only a Pending trek can move to Approved, so a second approve finds `Approved` and returns 400 "Only a Pending trek can be approved". A missing id returns 404 before the status check. The two answers mean different things to the frontend.
+4. **What happens if a client sends an empty or non-JSON body to create or edit a trek, and how is it handled?** (Added 2026-10-30; the answer describes the fix to apply in `admin.py`, so confirm it is in before the viva.) Reading the body with plain `request.get_json()` fails on an empty body and the route would crash with a 500, so the route reads it with `request.get_json(silent=True) or {}`. That gives an empty dict instead of an error, `check_trek` then reports the missing required fields, and the route returns a clean 400 `{"error": ...}`. This is a real input boundary, so it is the one place where this check belongs (D-025).

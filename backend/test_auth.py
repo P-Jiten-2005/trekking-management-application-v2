@@ -50,6 +50,10 @@ class AuthTest(unittest.TestCase):
         self.register()
         self.assertEqual(self.register(email="ASHA@mail.com").status_code, 409)
 
+    def test_empty_body_gives_400_for_register_and_login(self):
+        self.assertEqual(self.client.post("/api/register").status_code, 400)
+        self.assertEqual(self.client.post("/api/login").status_code, 400)
+
     def test_login_and_me(self):
         self.register()
         token = self.login().get_json()["token"]

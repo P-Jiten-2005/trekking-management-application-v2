@@ -57,7 +57,6 @@ Open http://127.0.0.1:5000, log in as admin@trek.local / admin123, click Manage 
 
 ## Changes
 - 2026-10-30: built.
-- 2026-10-30: fix (D-058): an empty or non-JSON body gives 400 instead of a 500; trek dates must be exactly `YYYY-MM-DD`, so `20261201` is rejected. Tests now 25 pass (2 new: empty body for admin create, register and login).
 
 ## Open questions
 None. The "lowering total_slots below active bookings" check is deliberately not built (D-053).

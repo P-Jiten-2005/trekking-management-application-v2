@@ -8,8 +8,8 @@ Status values: not started, in progress, done, blocked. Reviewed: yes / no (set 
 |---|---|---|---|---|---|
 | M0 | Docs: problem-statement, db-schema.md (approved, D-036). api-spec.md, backend.md and frontend.md are written per milestone. prd.md and architecture.md dropped (D-043) | all | none | done | yes |
 | M1 | Project setup: config, database connection, table creation on startup (plain sqlite3, D-035), the single Admin. Flat backend/ (D-034) | S1, S5, S10, A3 | none | done (6 tests pass, 2026-10-21) | yes (D-050) |
-| M2 | Authentication: register, login, logout, stdlib HS256 token (D-042), roles, deactivated/blacklisted checks, frontend login and register | A1, A2, A4, A5, U1, U2 | none | done (10 tests + browser check, 2026-10-21) | no |
-| M3 | Treks (Admin): create, update, remove, status approval, frontend admin trek pages | AD2, AD6 | M2 review; UI redesign (D-052, waiting for reference site Q-049) | not started | no |
+| M2 | Authentication: register, login, logout, stdlib HS256 token (D-042), roles, deactivated/blacklisted checks, frontend login and register | A1, A2, A4, A5, U1, U2 | none | done (10 tests + browser check, 2026-10-21; 16 tests pass on the user's machine, 2026-10-30) | yes (2026-10-30) |
+| M3 | Treks (Admin): create, update, remove, status approval, frontend admin trek pages. Endpoints D-053, sidebar UI D-054 | AD2, AD6 | none (endpoints and UI decided 2026-10-30) | not started | no |
 | M4 | Staff management: create staff, assign staff to treks, manage staff | AD3, AD4, AD5, ST1 | none | not started | no |
 | M5 | Booking: book, cancel, history, all booking rules | U7, U8, U9, R1, R2, R3, R4 | none | not started | no |
 | M6 | Staff features: dashboard, slots, Open/Closed, participants, started/completed | ST2 to ST7 | none | not started | no |
@@ -25,6 +25,6 @@ Status values: not started, in progress, done, blocked. Reviewed: yes / no (set 
 
 ## Notes
 - Milestones are ordered so every later one only uses things already built.
-- Target: M1 to M3 Wed, M4 to M6 Thu, M7 to M10 Fri, M11 to M13 Sat, M14 to M15 Sun (deadline this weekend).
+- Original target (set 2026-10-21): M1 to M3 Wed, M4 to M6 Thu, M7 to M10 Fri, M11 to M13 Sat, M14 to M15 Sun (deadline that weekend). The user's current deadline has not been confirmed (2026-10-30), so this target is under review.
 - Payment simulation (O9) stays optional. It is built only if time allows.
 - PDF report (O1) is dropped (D-014). ChartJS charts (O2) are dropped (D-017).

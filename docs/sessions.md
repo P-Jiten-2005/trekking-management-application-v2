@@ -2,6 +2,19 @@
 
 One entry per session, newest first. Each entry: what was done, files changed, decisions, open questions, next step.
 
+## Session 4: 2026-10-30
+**Done**
+- Built M3 (admin treks) only. `admin.py` with five routes (list, create, edit, delete with 409 if any booking, approve Pending only) and `check_trek()` for input. `admin_treks.js` admin sidebar page with a status-badge table, create and edit form, approve and delete, empty state and alerts. Wired into app.js (`#/admin-treks`, role check), index.html, and a "Manage treks" button on the admin home.
+- 23 tests pass (16 existing plus 7 in `test_admin.py`). Browser check in headless Chrome at 1280 px and 390 px: create, approve, edit, no console errors. Delete was not clicked in the browser (confirm dialog); covered by tests.
+- Wrote features/treks.md. Updated api-spec, backend, frontend, CLAUDE index, requirements-checklist (AD2 tested, AD6 in progress), decisions (D-055 to D-057), plan (M3 done, Reviewed no).
+- Did not build the "lowering total_slots below active bookings" check (D-053), and did not start M4.
+
+**Files changed:** backend/admin.py (new), backend/test_admin.py (new), backend/app.py, backend/static/app.js, backend/static/views/admin_treks.js (new), backend/static/views/home.js, backend/static/style.css, backend/templates/index.html, docs (api-spec, backend, frontend, CLAUDE, requirements-checklist, decisions, plan, sessions, features/treks, AUTOMATION_LOG).
+
+**Open questions:** none new. Decision for the owner: D-055 counts cancelled bookings as blocking delete (veto possible).
+
+**Next step:** Review M3 (features/treks.md, admin.py, admin_treks.js, run it), then say "reviewed M3". The next scheduled run then builds M4 (Staff management).
+
 ## Session 3: 2026-10-21
 **Done**
 - Recorded the owner's answers (D-050): reviewed M1, reviews reported in chat (43A), keep SQLite, README plus how-it-works, 24 h token, simple file shape. Windows 11 (D-048). Keep-it-simple rule (D-049): over-engineered drafts removed from backend.md and frontend.md.

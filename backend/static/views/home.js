@@ -18,7 +18,12 @@ const HomeView = {
       </section>
       <div class="container py-4">
         <div class="card border-0 shadow-sm">
-          <div class="card-body text-muted">Your dashboard is being built. Treks, bookings and reports appear here in the next milestones.</div>
+          <div class="card-body text-muted">
+            Your dashboard is being built. Treks, bookings and reports appear here in the next milestones.
+            <div v-if="user.role === 'admin'" class="mt-3">
+              <a href="#/admin-treks" class="btn btn-brand">Manage treks</a>
+            </div>
+          </div>
         </div>
       </div>
     </div>

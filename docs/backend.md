@@ -8,10 +8,12 @@ Flat `backend/` folder (D-034). Folders are added in the milestone that first ne
 | `config.py` | M1, M2 | Database path (next to the code, so it works from any folder), the Admin's demo credentials (D-036), the token secret and lifetime (D-050) |
 | `db.py` | M1 | `get_db()`: opens a SQLite connection with foreign keys switched on. Every database access goes through it |
 | `init_db.py` | M1 | `SCHEMA` (the four tables and two partial unique indexes from db-schema.md) and `init_db()`: creates missing tables and inserts the Admin if none exists |
-| `app.py` | M1, M2 | Creates the Flask app, registers the auth routes, calls `init_db()` on startup (D-035), and serves the one Jinja2 page `index.html` at `/` |
+| `app.py` | M1, M2, M3 | Creates the Flask app, registers the auth and admin routes, calls `init_db()` on startup (D-035), and serves the one Jinja2 page `index.html` at `/` |
 | `auth.py` | M2 | Token (stdlib HS256 JWT, D-042), the `login_required(role)` decorator, and the register, login and me routes |
+| `admin.py` | M3 | Admin trek routes (list, create, edit, delete, approve) and `check_trek()`, the shared input check (D-053). See features/treks.md |
 | `test_init_db.py` | M1 | unittest tests for M1 |
 | `test_auth.py` | M2 | unittest tests for M2 (Flask test client). All tests: `python -m unittest` inside `backend/` |
+| `test_admin.py` | M3 | unittest tests for the admin trek routes (7 tests, temp database) |
 | `requirements.txt` | M1 | `Flask==3.1.3` |
 
 Run locally: `cd backend`, `pip install -r requirements.txt`, `python app.py`. The database file `trekking.db` is created next to `app.py` and ignored by git.
@@ -23,7 +25,7 @@ Still flat. One new file only when a milestone needs it. No services/, models/ o
 
 | File | Added in | Holds |
 |---|---|---|
-| `admin.py` | M3, M4, M8, M9 | Admin routes: treks, staff, users, stats, search, all bookings |
+| `admin.py` | M3 built; M4, M8, M9 next | Admin routes: treks (M3, built), staff, users, stats, search, all bookings |
 | `user.py` | M5, M7, M8 | Trekker routes: browse/search treks, book, cancel, history, profile |
 | `staff.py` | M6 | Staff routes: assigned treks, slots, Open/Closed, participants, started/completed |
 | `tasks.py` | M11 to M13 | Celery app and the three jobs (CSV export, daily reminder, monthly report) |

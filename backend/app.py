@@ -1,10 +1,12 @@
 from flask import Flask, render_template
 
+from admin import admin_bp
 from auth import auth_bp
 from init_db import init_db
 
 app = Flask(__name__)
 app.register_blueprint(auth_bp)
+app.register_blueprint(admin_bp)
 init_db()
 
 

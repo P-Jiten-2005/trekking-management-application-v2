@@ -29,11 +29,11 @@ Every requirement from `problem-statement.md`. Mandatory unless the spec marks i
 | ID | Requirement | Type | Status | Notes |
 |---|---|---|---|---|
 | AD1 | Dashboard: total treks, total users and staff, total bookings | Mandatory | not started | |
-| AD2 | Create, update, remove trek routes | Mandatory | not started | D-030: remove only if no bookings |
+| AD2 | Create, update, remove trek routes | Mandatory | tested | M3: create, update, delete (only if no bookings, D-030), approve |
 | AD3 | Add a new trek staff | Mandatory | not started | D-026, D-032 |
 | AD4 | Manage staff | Mandatory | not started | |
 | AD5 | Assign staff to treks | Mandatory | not started | |
-| AD6 | View and manage all users, staff, treks | Mandatory | not started | |
+| AD6 | View and manage all users, staff, treks | Mandatory | in progress | M3: treks done; users and staff in M4 and later |
 | AD7 | Search users, staff, treks | Mandatory | not started | |
 | AD8 | Deactivate or blacklist users and staff | Mandatory | not started | |
 | AD9 | View all bookings | Mandatory | not started | |

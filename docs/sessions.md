@@ -2,6 +2,21 @@
 
 One entry per session, newest first. Each entry: what was done, files changed, decisions, open questions, next step.
 
+## Session 6: 2026-10-30
+**Done**
+- Built M5 (booking) only, on branch `m5-booking`. `user.py`: list Open treks with slots and duration, book (404, 400 not Open, 409 already booked, 409 full, all in one `BEGIN IMMEDIATE` transaction), cancel (own booking only, 404 otherwise; 400 if not Booked; row kept as Cancelled), my bookings (newest first).
+- Frontend: `user_treks.js` (Available treks cards with Book), `user_bookings.js` (Active with Cancel, History), user-route guard in app.js, two buttons on the trekker home.
+- 47 tests pass (35 existing plus 12 in `test_user.py`). Browser check in headless Chrome at 1280 px and 390 px: register, open a trek (set Open with a SQL UPDATE on the throwaway DB), book (slots 6 to 5), see it under My bookings, cancel, see it in History. No console errors. No Delete clicked.
+- Browser check notes: the first attempts failed on the check script, not the app (wait text for the register page). Fixed in the script only.
+- Wrote features/booking.md (includes the note that only staff set Open, in M6). Updated api-spec (M5 built, callers, exact messages), backend, frontend, CLAUDE index, requirements-checklist (U7, U8, U9, R1 to R4 tested; R3 note), decisions (D-067), plan (M5 done, Reviewed no).
+- Did not build the trekker dashboard, profile, search, CSV, payments, notifications, or anything from M6 (including setting Open).
+
+**Files changed:** backend/user.py (new), backend/test_user.py (new), backend/app.py, backend/static/app.js, backend/static/views/user_treks.js (new), backend/static/views/user_bookings.js (new), backend/static/views/home.js, backend/templates/index.html, docs (api-spec, backend, frontend, CLAUDE, requirements-checklist, decisions, plan, sessions, features/booking, AUTOMATION_LOG).
+
+**Open questions:** none new. Noted for review (D-067): "Available treks" still shows Book for a trek already booked; the server refuses with 409 and the alert shows it.
+
+**Next step:** Review M5 (features/booking.md, user.py, user_bookings.js, and run it), then say "reviewed M5". The next milestone in batch 2 is M6 (staff features, including setting a trek to Open).
+
 ## Session 5: 2026-10-30
 **Done**
 - Built M4 (staff management) only, on branch `m4-staff`. `admin.py`: list staff (with trek count), create staff (one transaction, password typed by the Admin, 409 on duplicate email), edit staff (no email or password), assign a trek to a staff member (400 for a non-staff user, reassign replaces). `GET /api/admin/treks` now returns `staff_name`.

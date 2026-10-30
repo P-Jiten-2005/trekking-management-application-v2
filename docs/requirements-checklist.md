@@ -60,17 +60,17 @@ Every requirement from `problem-statement.md`. Mandatory unless the spec marks i
 | U4 | Dashboard: available treks, booked treks, trek status | Mandatory | not started | |
 | U5 | View approved/open treks | Mandatory | not started | |
 | U6 | Search and filter treks by difficulty, location, duration | Mandatory | not started | D-028: duration derived from dates |
-| U7 | Book treks | Mandatory | not started | |
-| U8 | View booking status | Mandatory | not started | |
-| U9 | View trekking history | Mandatory | not started | |
+| U7 | Book treks | Mandatory | tested | M5: book_trek with BEGIN IMMEDIATE, Open only (R2), one active booking (R3), slots (R1) |
+| U8 | View booking status | Mandatory | tested | M5: My bookings page, Active section with status badges |
+| U9 | View trekking history | Mandatory | tested | M5: My bookings page, History section (Cancelled rows kept) |
 
 ## Business rules
 | ID | Requirement | Type | Status | Notes |
 |---|---|---|---|---|
-| R1 | Prevent overbooking beyond available slots | Mandatory | not started | D-022 |
-| R2 | Allow booking only when trek status is Open | Mandatory | not started | |
-| R3 | Prevent duplicate booking of the same trek | Mandatory | in progress | D-029: partial unique index built and tested in M1; service check in M5 |
-| R4 | Keep complete trekking history per user | Mandatory | not started | D-029, D-030, D-033 |
+| R1 | Prevent overbooking beyond available slots | Mandatory | tested | M5: slot check and insert in one BEGIN IMMEDIATE transaction (D-022) |
+| R2 | Allow booking only when trek status is Open | Mandatory | tested | M5: 400 for any other status. Staff set Open in M6; tests set it with SQL |
+| R3 | Prevent duplicate booking of the same trek | Mandatory | tested | D-029: partial unique index (M1) plus the 409 check in book_trek (M5), with the index's IntegrityError also answered 409 |
+| R4 | Keep complete trekking history per user | Mandatory | tested | M5: cancel sets Cancelled and never deletes; D-029, D-030, D-033 |
 | R5 | Search and filter treks | Mandatory | not started | |
 
 ## Celery jobs

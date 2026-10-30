@@ -9,7 +9,15 @@ async function api(path, method = "GET", body) {
   return data;
 }
 
-const views = { login: LoginView, register: RegisterView, home: HomeView, "admin-treks": AdminTreksView, "admin-staff": AdminStaffView };
+const views = {
+  login: LoginView,
+  register: RegisterView,
+  home: HomeView,
+  "admin-treks": AdminTreksView,
+  "admin-staff": AdminStaffView,
+  "user-treks": UserTreksView,
+  "user-bookings": UserBookingsView,
+};
 
 Vue.createApp({
   data() {
@@ -31,6 +39,7 @@ Vue.createApp({
       if (!this.user) name = name === "register" ? "register" : "login";
       else if (!views[name] || name === "login" || name === "register") name = "home";
       else if (name.startsWith("admin-") && this.user.role !== "admin") name = "home";
+      else if (name.startsWith("user-") && this.user.role !== "user") name = "home";
       this.view = name;
     },
     loggedIn({ token, user }) {

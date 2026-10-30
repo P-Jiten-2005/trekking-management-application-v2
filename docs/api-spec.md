@@ -40,13 +40,13 @@ Built in `backend/admin.py`. All need role admin: no token gives 401, another ro
 
 Changed in M4: `GET /api/admin/treks` also returns `staff_name` for each trek (null when no staff is assigned). Backend `list_treks()`.
 
-## Approved for M5, not built yet (D-066)
+## Trekker routes (M5, D-066)
 
-Backend for all four: new `backend/user.py`. All need role user: no token gives 401, admin or staff gives 403. Exact function names, frontend callers and error messages are filled in when M5 is built.
+Built in `backend/user.py`. All need role user: no token gives 401, admin or staff gives 403. Frontend callers: `UserTreksView` (`static/views/user_treks.js`) and `UserBookingsView` (`static/views/user_bookings.js`).
 
-| Method and path | Request | Success | Errors |
-|---|---|---|---|
-| `GET /api/user/treks` | none | 200 `{treks: [...]}`: treks with status Open, with `available_slots` and `duration_days` | none |
-| `POST /api/user/treks/<id>/book` | none | 201 `{message}`; inserts a Booked booking inside one `BEGIN IMMEDIATE` transaction | 404 no such trek, 400 trek not Open (R2), 409 already booked (R3), 409 trek full (R1) |
-| `POST /api/user/bookings/<id>/cancel` | none | 200 `{message}`; the row stays, status becomes Cancelled (R4) | 404 not found or not yours, 400 not Booked |
-| `GET /api/user/bookings` | none | 200 `{bookings: [...]}`: all the caller's bookings with trek name, location, dates, booking status and booking date, newest first | none |
+| Method and path | Request | Success | Errors | Frontend caller | Backend |
+|---|---|---|---|---|---|
+| `GET /api/user/treks` | none | 200 `{treks: [{id, name, location, difficulty, start_date, end_date, duration_days, available_slots, description, instructions}]}`, status Open, sorted by start date | none | `UserTreksView.load()` | `list_open_treks()` |
+| `POST /api/user/treks/<id>/book` | none | 201 `{message}` "Trek booked"; Booked row inserted inside one `BEGIN IMMEDIATE` transaction | 404 `Trek not found`, 400 `This trek is not open for booking` (R2), 409 `You have already booked this trek` (R3), 409 `This trek is full` (R1) | `UserTreksView.book()` | `book_trek()` |
+| `POST /api/user/bookings/<id>/cancel` | none | 200 `{message}` "Booking cancelled"; status becomes Cancelled, row kept (R4) | 404 `Booking not found` (missing or not yours), 400 `Only a Booked booking can be cancelled` | `UserBookingsView.cancel()` | `cancel_booking()` |
+| `GET /api/user/bookings` | none | 200 `{bookings: [{id, status, booking_date, trek_name, location, start_date, end_date}]}`, newest first | none | `UserBookingsView.load()` | `list_my_bookings()` |

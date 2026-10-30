@@ -57,10 +57,11 @@ Repo paths. Project mirror: `docs/<name>.md` -> `claude/<name>.md`, `docs/featur
 | docs/features/authentication.md | M2: scope, files explained, tests, viva questions | created |
 | docs/features/treks.md | M3: admin trek routes and page, files explained, tests, viva questions | created |
 | docs/features/staff.md | M4: admin staff routes, trek assignment, shared sidebar, files explained, tests, viva questions | created |
+| docs/features/booking.md | M5: trekker open treks, booking rules (R1 to R4), my bookings, files explained, tests, viva questions | created |
 | docs/how-it-works.md | Plain-language tour of how the pieces connect and why (D-050, 46C) | created |
 | README.md | How to install, run and test (repo root, D-050, 46C) | created |
 | AUTOMATION.md | Rulebook every scheduled run reads (repo root) | created |
 | AUTOMATION_LOG.md | One line per scheduled run (repo root) | created |
-| backend/config.py, db.py, init_db.py, app.py, auth.py, admin.py, test_init_db.py, test_auth.py, test_admin.py, test_staff.py, requirements.txt | Backend code (see backend.md) | created |
+| backend/config.py, db.py, init_db.py, app.py, auth.py, admin.py, test_init_db.py, test_auth.py, test_admin.py, test_staff.py, user.py, test_user.py, requirements.txt | Backend code (see backend.md) | created |
 | backend/templates/index.html, backend/static/ (app.js, style.css, views/, vendor/) | Frontend code (see frontend.md) | created |
 | .gitignore | Ignores trekking.db and __pycache__ | created |

@@ -1,10 +1,14 @@
 const AdminTreksView = {
+  components: { AdminSidebar },
   data() {
     return {
       treks: [],
       loaded: false,
       form: null,
       editingId: null,
+      assignTrek: null,
+      assignStaffId: null,
+      staffOptions: [],
       error: "",
       success: "",
       busy: false,
@@ -32,6 +36,7 @@ const AdminTreksView = {
         await api(path, method, body);
         this.success = message;
         this.form = null;
+        this.assignTrek = null;
         await this.load();
       } catch (e) {
         this.error = e.message;
@@ -40,11 +45,26 @@ const AdminTreksView = {
     },
     openCreate() {
       this.editingId = null;
+      this.assignTrek = null;
       this.form = { name: "", location: "", difficulty: "Easy", total_slots: 10, start_date: "", end_date: "", description: "", instructions: "" };
     },
     openEdit(trek) {
       this.editingId = trek.id;
+      this.assignTrek = null;
       this.form = { ...trek };
+    },
+    async openAssign(trek) {
+      this.form = null;
+      this.assignTrek = trek;
+      this.assignStaffId = null;
+      try {
+        this.staffOptions = (await api("/api/admin/staff")).staff;
+      } catch (e) {
+        this.error = e.message;
+      }
+    },
+    assign() {
+      return this.run(`/api/admin/treks/${this.assignTrek.id}/assign`, "POST", { staff_id: this.assignStaffId }, "Staff assigned");
     },
     save() {
       if (this.editingId) return this.run(`/api/admin/treks/${this.editingId}`, "PUT", this.form, "Trek updated");
@@ -60,11 +80,7 @@ const AdminTreksView = {
   template: `
     <div class="container py-4">
       <div class="row g-4">
-        <aside class="col-12 col-md-3 col-lg-2">
-          <div class="list-group shadow-sm">
-            <a href="#/admin-treks" class="list-group-item list-group-item-action active">Treks</a>
-          </div>
-        </aside>
+        <admin-sidebar active="treks" />
         <section class="col-12 col-md-9 col-lg-10">
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <h1 class="h4 fw-bold mb-0">Treks</h1>
@@ -121,6 +137,26 @@ const AdminTreksView = {
             </div>
           </div>
 
+          <div v-if="assignTrek" class="card border-0 shadow-sm mb-4">
+            <div class="card-body">
+              <h2 class="h5 mb-3">Assign staff to {{ assignTrek.name }}</h2>
+              <p v-if="!staffOptions.length" class="text-muted mb-3">No staff yet. Add one on the Staff page first.</p>
+              <form class="row g-3" @submit.prevent="assign">
+                <div class="col-md-6">
+                  <label class="form-label" for="assign-staff">Staff member</label>
+                  <select id="assign-staff" v-model="assignStaffId" class="form-select" required>
+                    <option :value="null" disabled>Choose a staff member</option>
+                    <option v-for="member in staffOptions" :key="member.id" :value="member.id">{{ member.name }}</option>
+                  </select>
+                </div>
+                <div class="col-12 d-flex gap-2">
+                  <button class="btn btn-brand" :disabled="busy || !assignStaffId">{{ busy ? "Assigning..." : "Assign" }}</button>
+                  <button type="button" class="btn btn-outline-secondary" @click="assignTrek = null">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
           <div v-if="loaded && !treks.length" class="card border-0 shadow-sm">
             <div class="card-body text-center text-muted py-5">No treks yet. Create the first one to get started.</div>
           </div>
@@ -135,6 +171,7 @@ const AdminTreksView = {
                     <th>Dates</th>
                     <th>Days</th>
                     <th>Slots left</th>
+                    <th>Staff</th>
                     <th>Status</th>
                     <th></th>
                   </tr>
@@ -147,9 +184,11 @@ const AdminTreksView = {
                     <td class="text-nowrap">{{ trek.start_date }} to {{ trek.end_date }}</td>
                     <td>{{ trek.duration_days }}</td>
                     <td>{{ trek.available_slots }} / {{ trek.total_slots }}</td>
+                    <td>{{ trek.staff_name || "Unassigned" }}</td>
                     <td><span class="badge rounded-pill" :class="badges[trek.status]">{{ trek.status }}</span></td>
-                    <td class="text-nowrap text-end">
+                    <td class="text-end">
                       <button v-if="trek.status === 'Pending'" class="btn btn-sm btn-brand me-1" :disabled="busy" @click="approve(trek)">Approve</button>
+                      <button class="btn btn-sm btn-outline-secondary me-1" :disabled="busy" @click="openAssign(trek)">Assign staff</button>
                       <button class="btn btn-sm btn-outline-secondary me-1" :disabled="busy" @click="openEdit(trek)">Edit</button>
                       <button class="btn btn-sm btn-outline-danger" :disabled="busy" @click="remove(trek)">Delete</button>
                     </td>

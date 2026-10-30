@@ -2,6 +2,7 @@ import sqlite3
 from datetime import date
 
 from flask import Blueprint, jsonify, request
+from werkzeug.security import generate_password_hash
 
 from auth import login_required
 from db import get_db
@@ -39,7 +40,8 @@ def list_treks():
         """
         SELECT id, name, location, difficulty, total_slots, status, start_date, end_date, description, instructions,
           total_slots - (SELECT COUNT(*) FROM bookings WHERE bookings.trek_id = treks.id AND bookings.status = 'Booked') AS available_slots,
-          CAST(julianday(end_date) - julianday(start_date) AS INTEGER) + 1 AS duration_days
+          CAST(julianday(end_date) - julianday(start_date) AS INTEGER) + 1 AS duration_days,
+          (SELECT name FROM users WHERE users.id = treks.assigned_staff_id) AS staff_name
         FROM treks ORDER BY start_date
         """
     ).fetchall()
@@ -117,3 +119,88 @@ def approve_trek(trek_id):
     conn.commit()
     conn.close()
     return jsonify(message="Trek approved")
+
+
+@admin_bp.get("/api/admin/staff")
+@login_required("admin")
+def list_staff():
+    conn = get_db()
+    conn.row_factory = sqlite3.Row
+    rows = conn.execute(
+        """
+        SELECT users.id, users.name, users.email, users.phone, users.status,
+          staff_profile.experience_years, staff_profile.specialization,
+          (SELECT COUNT(*) FROM treks WHERE treks.assigned_staff_id = users.id) AS trek_count
+        FROM users JOIN staff_profile ON staff_profile.user_id = users.id
+        ORDER BY users.name
+        """
+    ).fetchall()
+    conn.close()
+    return jsonify(staff=[dict(row) for row in rows])
+
+
+@admin_bp.post("/api/admin/staff")
+@login_required("admin")
+def create_staff():
+    form = request.get_json(silent=True) or {}
+    if not form.get("name") or not form.get("email") or not form.get("password"):
+        return jsonify(error="Name, email and password are required"), 400
+    experience = form.get("experience_years")
+    if experience is not None and (type(experience) is not int or experience < 0):
+        return jsonify(error="Experience must be a whole number, 0 or more"), 400
+    conn = get_db()
+    try:
+        # Both rows in one transaction: a failure leaves no user without a staff profile
+        cursor = conn.execute(
+            "INSERT INTO users (name, email, password_hash, role, phone) VALUES (?, ?, ?, 'staff', ?)",
+            (form["name"], form["email"].lower(), generate_password_hash(form["password"]), form.get("phone")),
+        )
+        conn.execute(
+            "INSERT INTO staff_profile (user_id, experience_years, specialization) VALUES (?, ?, ?)",
+            (cursor.lastrowid, experience, form.get("specialization")),
+        )
+        conn.commit()
+    except sqlite3.IntegrityError:
+        return jsonify(error="That email is already registered"), 409
+    finally:
+        conn.close()
+    return jsonify(message="Staff created"), 201
+
+
+@admin_bp.put("/api/admin/staff/<int:user_id>")
+@login_required("admin")
+def update_staff(user_id):
+    form = request.get_json(silent=True) or {}
+    if not form.get("name"):
+        return jsonify(error="Name is required"), 400
+    experience = form.get("experience_years")
+    if experience is not None and (type(experience) is not int or experience < 0):
+        return jsonify(error="Experience must be a whole number, 0 or more"), 400
+    conn = get_db()
+    cursor = conn.execute("UPDATE users SET name = ?, phone = ? WHERE id = ? AND role = 'staff'", (form["name"], form.get("phone"), user_id))
+    found = cursor.rowcount
+    conn.execute("UPDATE staff_profile SET experience_years = ?, specialization = ? WHERE user_id = ?", (experience, form.get("specialization"), user_id))
+    conn.commit()
+    conn.close()
+    if not found:
+        return jsonify(error="Staff member not found"), 404
+    return jsonify(message="Staff updated")
+
+
+@admin_bp.post("/api/admin/treks/<int:trek_id>/assign")
+@login_required("admin")
+def assign_trek(trek_id):
+    form = request.get_json(silent=True) or {}
+    conn = get_db()
+    trek = conn.execute("SELECT id FROM treks WHERE id = ?", (trek_id,)).fetchone()
+    user = conn.execute("SELECT role FROM users WHERE id = ?", (form.get("staff_id"),)).fetchone()
+    if not trek or not user:
+        conn.close()
+        return jsonify(error="Trek or staff member not found"), 404
+    if user[0] != "staff":
+        conn.close()
+        return jsonify(error="Only a staff member can be assigned to a trek"), 400
+    conn.execute("UPDATE treks SET assigned_staff_id = ? WHERE id = ?", (form["staff_id"], trek_id))
+    conn.commit()
+    conn.close()
+    return jsonify(message="Staff assigned")

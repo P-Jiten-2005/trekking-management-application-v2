@@ -59,6 +59,7 @@ class AdminTreksTest(unittest.TestCase):
         self.assertEqual(trek["status"], "Pending")
         self.assertEqual(trek["available_slots"], 10)
         self.assertEqual(trek["duration_days"], 5)
+        self.assertIsNone(trek["staff_name"])
 
     def test_edit_updates_fields(self):
         self.create()

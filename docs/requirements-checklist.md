@@ -30,10 +30,10 @@ Every requirement from `problem-statement.md`. Mandatory unless the spec marks i
 |---|---|---|---|---|
 | AD1 | Dashboard: total treks, total users and staff, total bookings | Mandatory | not started | |
 | AD2 | Create, update, remove trek routes | Mandatory | tested | M3: create, update, delete (only if no bookings, D-030), approve |
-| AD3 | Add a new trek staff | Mandatory | not started | D-026, D-032 |
-| AD4 | Manage staff | Mandatory | not started | |
-| AD5 | Assign staff to treks | Mandatory | not started | |
-| AD6 | View and manage all users, staff, treks | Mandatory | in progress | M3: treks done; users and staff in M4 and later |
+| AD3 | Add a new trek staff | Mandatory | tested | M4: create with Admin-typed password (D-060), staff_profile in the same transaction; D-026, D-032 |
+| AD4 | Manage staff | Mandatory | tested | M4: list and edit (D-061); deactivate and blacklist in M8 (AD8) |
+| AD5 | Assign staff to treks | Mandatory | tested | M4: assign endpoint, reassign replaces, trek table shows the name (D-062) |
+| AD6 | View and manage all users, staff, treks | Mandatory | in progress | M3: treks done; M4: staff done; trekker users in M8 and M9 |
 | AD7 | Search users, staff, treks | Mandatory | not started | |
 | AD8 | Deactivate or blacklist users and staff | Mandatory | not started | |
 | AD9 | View all bookings | Mandatory | not started | |
@@ -43,7 +43,7 @@ Every requirement from `problem-statement.md`. Mandatory unless the spec marks i
 ## Trek staff
 | ID | Requirement | Type | Status | Notes |
 |---|---|---|---|---|
-| ST1 | Log in only after Admin creates them | Mandatory | not started | |
+| ST1 | Log in only after Admin creates them | Mandatory | tested | M4: Admin creates the account (role staff); registration can only make role user |
 | ST2 | Dashboard: assigned treks and registered users per trek | Mandatory | not started | |
 | ST3 | Update trek slots | Mandatory | not started | D-010, D-022 |
 | ST4 | Update trek status (Open / Closed) | Mandatory | not started | D-011, D-016 |

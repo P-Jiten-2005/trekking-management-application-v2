@@ -21,7 +21,8 @@ const HomeView = {
           <div class="card-body text-muted">
             Your dashboard is being built. Treks, bookings and reports appear here in the next milestones.
             <div v-if="user.role === 'admin'" class="mt-3">
-              <a href="#/admin-treks" class="btn btn-brand">Manage treks</a>
+              <a href="#/admin-treks" class="btn btn-brand me-2">Manage treks</a>
+              <a href="#/admin-staff" class="btn btn-brand">Manage staff</a>
             </div>
           </div>
         </div>

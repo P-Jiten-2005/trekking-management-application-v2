@@ -10,10 +10,11 @@ Flat `backend/` folder (D-034). Folders are added in the milestone that first ne
 | `init_db.py` | M1 | `SCHEMA` (the four tables and two partial unique indexes from db-schema.md) and `init_db()`: creates missing tables and inserts the Admin if none exists |
 | `app.py` | M1, M2, M3 | Creates the Flask app, registers the auth and admin routes, calls `init_db()` on startup (D-035), and serves the one Jinja2 page `index.html` at `/` |
 | `auth.py` | M2 | Token (stdlib HS256 JWT, D-042), the `login_required(role)` decorator, and the register, login and me routes |
-| `admin.py` | M3 | Admin trek routes (list, create, edit, delete, approve) and `check_trek()`, the shared input check (D-053). See features/treks.md |
+| `admin.py` | M3, M4 | Admin trek routes (list, create, edit, delete, approve, M3) and `check_trek()`, the shared input check (D-053); staff routes (list, create, edit, assign trek, M4). See features/treks.md and features/staff.md |
 | `test_init_db.py` | M1 | unittest tests for M1 |
 | `test_auth.py` | M2 | unittest tests for M2 (Flask test client). All tests: `python -m unittest` inside `backend/` |
 | `test_admin.py` | M3 | unittest tests for the admin trek routes (8 tests, temp database) |
+| `test_staff.py` | M4 | unittest tests for the staff routes and trek assignment (10 tests, temp database) |
 | `requirements.txt` | M1 | `Flask==3.1.3` |
 
 Run locally: `cd backend`, `pip install -r requirements.txt`, `python app.py`. The database file `trekking.db` is created next to `app.py` and ignored by git.

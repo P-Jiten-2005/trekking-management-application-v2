@@ -36,3 +36,4 @@ One line per scheduled run or manual session: time (UTC) | case | milestone | ac
 2026-10-23 08:08 UTC | B | M3 | no change: M2 still Reviewed = no; Q-049 (reference site) open, blocks M3; built nothing | no
 2026-10-23 10:10 UTC | B | M3 | no change: M2 still Reviewed = no; Q-049 (reference site) open, blocks M3; built nothing | no
 2026-10-30 16:34 UTC | manual | M3 | admin treks built (admin.py, admin_treks.js), 23 tests pass, browser check desktop and phone, committed locally, not pushed | yes (chat)
+2026-10-30 17:20 UTC | manual | M4 | staff management built (admin.py staff routes, admin_staff.js, admin_sidebar.js), 35 tests pass, browser check desktop and phone, committed locally on m4-staff, not pushed | yes (chat)

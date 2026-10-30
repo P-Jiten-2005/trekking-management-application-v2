@@ -2,6 +2,22 @@
 
 One entry per session, newest first. Each entry: what was done, files changed, decisions, open questions, next step.
 
+## Session 5: 2026-10-30
+**Done**
+- Built M4 (staff management) only, on branch `m4-staff`. `admin.py`: list staff (with trek count), create staff (one transaction, password typed by the Admin, 409 on duplicate email), edit staff (no email or password), assign a trek to a staff member (400 for a non-staff user, reassign replaces). `GET /api/admin/treks` now returns `staff_name`.
+- Frontend: `admin_sidebar.js` (shared Treks and Staff links), `admin_staff.js` (table, create and edit forms), `admin_treks.js` (Staff column, Assign staff form), wired into app.js, index.html and the admin home.
+- Before this session the small fix from the previous request (empty bodies, strict dates, login 400, D-058) was already committed.
+- 35 tests pass (25 existing after the M3 test update, plus 10 in `test_staff.py`). Browser check in headless Chrome at 1280 px and 390 px: create, edit, assign, staff name in the trek table, staff login blocked from `#/admin-staff`. No console errors. Delete not clicked.
+- Found and fixed one layout issue during the browser check: the trek action buttons forced the table wider at desktop width, hiding Delete. The action cell now wraps.
+- Wrote features/staff.md. Updated api-spec (M4 built, function names, callers, exact messages), backend, frontend, CLAUDE index, requirements-checklist (AD3, AD4, AD5, ST1 tested; AD6 in progress), decisions (D-065), plan (M4 done, Reviewed no).
+- Did not build deactivate or blacklist (M8), unassign, password reset, the staff dashboard, or anything from M5.
+
+**Files changed:** backend/admin.py, backend/test_staff.py (new), backend/test_admin.py, backend/static/app.js, backend/static/views/admin_sidebar.js (new), backend/static/views/admin_staff.js (new), backend/static/views/admin_treks.js, backend/static/views/home.js, backend/templates/index.html, docs (api-spec, backend, frontend, CLAUDE, requirements-checklist, decisions, plan, sessions, features/staff, AUTOMATION_LOG).
+
+**Open questions:** none new.
+
+**Next step:** Review M4 (features/staff.md, admin.py staff routes, admin_staff.js, run it), then say "reviewed M4". The next batch item is M5 (booking); its endpoints still need your confirmation (plan.md says so).
+
 ## Session 4: 2026-10-30
 **Done**
 - Built M3 (admin treks) only. `admin.py` with five routes (list, create, edit, delete with 409 if any booking, approve Pending only) and `check_trek()` for input. `admin_treks.js` admin sidebar page with a status-badge table, create and edit form, approve and delete, empty state and alerts. Wired into app.js (`#/admin-treks`, role check), index.html, and a "Manage treks" button on the admin home.

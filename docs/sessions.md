@@ -8,12 +8,14 @@ One entry per session, newest first. Each entry: what was done, files changed, d
 - 23 tests pass (16 existing plus 7 in `test_admin.py`). Browser check in headless Chrome at 1280 px and 390 px: create, approve, edit, no console errors. Delete was not clicked in the browser (confirm dialog); covered by tests.
 - Wrote features/treks.md. Updated api-spec, backend, frontend, CLAUDE index, requirements-checklist (AD2 tested, AD6 in progress), decisions (D-055 to D-057), plan (M3 done, Reviewed no).
 - Did not build the "lowering total_slots below active bookings" check (D-053), and did not start M4.
+- After an independent check, fixed two gaps (D-058): empty or non-JSON bodies now give 400 JSON on trek create and edit, register and login; trek dates must be exactly `YYYY-MM-DD`. 25 tests pass (6 M1, 11 M2, 8 M3). Branch m3-admin-treks was merged into main (fast-forward) and pushed.
+- The owner reviewed M3 and said "reviewed M3" (2026-10-30); plan.md updated.
 
 **Files changed:** backend/admin.py (new), backend/test_admin.py (new), backend/app.py, backend/static/app.js, backend/static/views/admin_treks.js (new), backend/static/views/home.js, backend/static/style.css, backend/templates/index.html, docs (api-spec, backend, frontend, CLAUDE, requirements-checklist, decisions, plan, sessions, features/treks, AUTOMATION_LOG).
 
 **Open questions:** none new. Decision for the owner: D-055 counts cancelled bookings as blocking delete (veto possible).
 
-**Next step:** Review M3 (features/treks.md, admin.py, admin_treks.js, run it), then say "reviewed M3". The next scheduled run then builds M4 (Staff management).
+**Next step:** M4 (Staff management): create staff, assign staff to treks, manage staff. The scheduled check stays paused until the owner decides how to build M4 (by hand with Claude Code, or the scheduled run).
 
 ## Session 3: 2026-10-21
 **Done**

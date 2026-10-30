@@ -13,7 +13,7 @@ Flat `backend/` folder (D-034). Folders are added in the milestone that first ne
 | `admin.py` | M3 | Admin trek routes (list, create, edit, delete, approve) and `check_trek()`, the shared input check (D-053). See features/treks.md |
 | `test_init_db.py` | M1 | unittest tests for M1 |
 | `test_auth.py` | M2 | unittest tests for M2 (Flask test client). All tests: `python -m unittest` inside `backend/` |
-| `test_admin.py` | M3 | unittest tests for the admin trek routes (7 tests, temp database) |
+| `test_admin.py` | M3 | unittest tests for the admin trek routes (8 tests, temp database) |
 | `requirements.txt` | M1 | `Flask==3.1.3` |
 
 Run locally: `cd backend`, `pip install -r requirements.txt`, `python app.py`. The database file `trekking.db` is created next to `app.py` and ignored by git.

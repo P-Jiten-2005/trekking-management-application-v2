@@ -24,6 +24,9 @@ const HomeView = {
               <a href="#/admin-treks" class="btn btn-brand me-2">Manage treks</a>
               <a href="#/admin-staff" class="btn btn-brand">Manage staff</a>
             </div>
+            <div v-if="user.role === 'staff'" class="mt-3">
+              <a href="#/staff-treks" class="btn btn-brand">My treks</a>
+            </div>
             <div v-if="user.role === 'user'" class="mt-3">
               <a href="#/user-treks" class="btn btn-brand me-2">Available treks</a>
               <a href="#/user-bookings" class="btn btn-brand">My bookings</a>

@@ -2,6 +2,20 @@
 
 One entry per session, newest first. Each entry: what was done, files changed, decisions, open questions, next step.
 
+## Session 7: 2026-11-05
+**Done**
+- Built M6 (staff features, ST2 to ST7) only, on branch `m6-staff`. New `staff.py` with seven routes behind `login_required("staff")`: my treks, set slots (not below the Booked count), Open or Closed, start (closes an Open trek), complete (trek and Booked bookings in one commit), participants, remove a participant. Every route finds the trek by id and assigned staff, so a missing or someone else's trek gives 404 (ST7).
+- Frontend: `staff_treks.js` (`StaffTreksView`, `#/staff-treks`), a `staff-` route guard in app.js, a script tag in index.html, a "My treks" button on the staff home.
+- 60 tests pass (47 existing plus 13 in `test_staff_treks.py`). Browser check in headless Chrome at 1280 px and 390 px on a throwaway database: staff opens the trek, slots saved, a trekker books, participant removed, start, complete, the trekker's History shows Completed, role guards. No console errors. The admin setup steps used the page's own api() calls, not the admin forms. Delete not clicked, trekking.db not touched.
+- Wrote features/staff-treks.md. Updated api-spec (M6 section), backend, frontend, CLAUDE index, requirements-checklist (ST2 to ST7 tested), decisions (D-068 final, D-069), plan (M6 done, Reviewed no).
+- Did not start M7 and did not merge.
+
+**Files changed:** backend/staff.py (new), backend/test_staff_treks.py (new), backend/app.py, backend/static/app.js, backend/static/views/staff_treks.js (new), backend/static/views/home.js, backend/templates/index.html, docs (api-spec, backend, frontend, CLAUDE, requirements-checklist, decisions, plan, sessions, features/staff-treks).
+
+**Open questions:** none new. For the owner (D-069): Edit slots is shown for every status; on a phone the tables scroll sideways so the action buttons are off-screen until scrolled.
+
+**Next step:** review M6, merge `m6-staff` into main, say "reviewed M6". M7 (user dashboard and profile) follows.
+
 ## Session 6: 2026-10-30
 **Done**
 - Built M5 (booking) only, on branch `m5-booking`. `user.py`: list Open treks with slots and duration, book (404, 400 not Open, 409 already booked, 409 full, all in one `BEGIN IMMEDIATE` transaction), cancel (own booking only, 404 otherwise; 400 if not Booked; row kept as Cancelled), my bookings (newest first).

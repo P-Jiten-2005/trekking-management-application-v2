@@ -12,7 +12,7 @@ Status values: not started, in progress, done, blocked. Reviewed: yes / no (set 
 | M3 | Treks (Admin): create, update, remove, status approval, frontend admin trek pages. Endpoints D-053, sidebar UI D-054 | AD2, AD6 | none (endpoints and UI decided 2026-10-30) | done (25 tests pass, browser check desktop and phone, 2026-10-30) | yes (2026-10-30) |
 | M4 | Staff management: create staff (Admin sets the password, D-060), list and edit staff (D-061), assign staff to treks through a separate assign endpoint (D-062) | AD3, AD4, AD5, ST1 | none (details confirmed, D-063) | done (35 tests pass, browser check desktop and phone, 2026-10-30; 35 tests pass on the user's machine) | yes (2026-10-30) |
 | M5 | Booking: book, cancel, history, all booking rules | U7, U8, U9, R1, R2, R3, R4 | none (details confirmed, D-066) | done (47 tests pass, browser check desktop and phone, 2026-10-30) | yes (2026-11-05) |
-| M6 | Staff features: dashboard, slots, Open/Closed, participants, started/completed | ST2 to ST7 | none | not started | no |
+| M6 | Staff features: dashboard, slots, Open/Closed, participants, started/completed | ST2 to ST7 | none (details confirmed, D-068) | done (60 tests pass, browser check desktop and phone, 2026-11-05) | no |
 | M7 | User dashboard and profile | U3, U4, U5 | none | not started | no |
 | M8 | Search and filter, admin search | U6, R5, AD7, AD8 | none | not started | no |
 | M9 | Admin dashboard, stats (numbers and tables), all bookings, history | AD1, AD9, AD10, AD11 | none | not started | no |

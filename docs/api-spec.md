@@ -50,3 +50,19 @@ Built in `backend/user.py`. All need role user: no token gives 401, admin or sta
 | `POST /api/user/treks/<id>/book` | none | 201 `{message}` "Trek booked"; Booked row inserted inside one `BEGIN IMMEDIATE` transaction | 404 `Trek not found`, 400 `This trek is not open for booking` (R2), 409 `You have already booked this trek` (R3), 409 `This trek is full` (R1) | `UserTreksView.book()` | `book_trek()` |
 | `POST /api/user/bookings/<id>/cancel` | none | 200 `{message}` "Booking cancelled"; status becomes Cancelled, row kept (R4) | 404 `Booking not found` (missing or not yours), 400 `Only a Booked booking can be cancelled` | `UserBookingsView.cancel()` | `cancel_booking()` |
 | `GET /api/user/bookings` | none | 200 `{bookings: [{id, status, booking_date, trek_name, location, start_date, end_date}]}`, newest first | none | `UserBookingsView.load()` | `list_my_bookings()` |
+
+## Staff routes (M6, D-068, D-069)
+
+Built in `backend/staff.py`. All need role staff: no token gives 401, admin or trekker gives 403. Every route that takes a trek id finds it with `WHERE id = ? AND assigned_staff_id = <caller>`: a missing trek and another staff member's trek both give 404 `Trek not found` (ST7). Frontend caller for all: `static/views/staff_treks.js` (`StaffTreksView`).
+
+| Method and path | Request | Success | Errors | Frontend caller | Backend |
+|---|---|---|---|---|---|
+| `GET /api/staff/treks` | none | 200 `{treks: [{id, name, location, difficulty, status, start_date, end_date, total_slots, started_at, available_slots, duration_days, registered}]}`, the caller's treks in any status, sorted by start date; `registered` counts bookings that are not Cancelled | none | `StaffTreksView.load()` | `list_my_treks()` |
+| `PUT /api/staff/treks/<id>/slots` | `{total_slots}` | 200 `{message}` "Slots updated" | 404 `Trek not found`, 400 `Total slots must be a whole number, 0 or more`, 400 `Total slots cannot be below the <n> booked` | `StaffTreksView.saveSlots()` | `set_slots()` |
+| `POST /api/staff/treks/<id>/status` | `{status}` "Open" or "Closed" | 200 `{message}` "Trek is now Open" or "Trek is now Closed" | 404, 400 `Status must be Open or Closed`, 400 `A started trek cannot be reopened`, 400 `Only an Approved or Closed trek can be opened`, 400 `Only an Open trek can be closed` | `StaffTreksView.setStatus()` | `set_status()` |
+| `POST /api/staff/treks/<id>/start` | none | 200 `{message}` "Trek started"; sets `started_at`, and the trek ends up Closed (an Open trek is closed in the same commit) | 404, 400 `Only an Open or Closed trek that has not started can be started` | `StaffTreksView.start()` | `start_trek()` |
+| `POST /api/staff/treks/<id>/complete` | none | 200 `{message}` "Trek completed"; trek Completed and its Booked bookings Completed in one commit (D-033) | 404, 400 `Only a started trek that is not completed can be completed` | `StaffTreksView.complete()` | `complete_trek()` |
+| `GET /api/staff/treks/<id>/participants` | none | 200 `{participants: [{id, name, email, phone, status, booking_date}]}`, bookings that are not Cancelled, oldest first; `id` is the booking id | 404 | `StaffTreksView.loadParticipants()` | `list_participants()` |
+| `POST /api/staff/treks/<id>/participants/<booking_id>/remove` | none | 200 `{message}` "Participant removed"; the booking becomes Cancelled, row kept (R4) | 404 `Trek not found`, 404 `Booking not found` (not a booking of that trek), 400 `Only a Booked booking can be removed` | `StaffTreksView.remove()` | `remove_participant()` |
+
+The request body is read with `get_json(silent=True) or {}` (D-058), so a missing body on slots or status gives 400, not 500. There are no date rules on start or complete.

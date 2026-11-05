@@ -17,6 +17,7 @@ const views = {
   "admin-staff": AdminStaffView,
   "user-treks": UserTreksView,
   "user-bookings": UserBookingsView,
+  "staff-treks": StaffTreksView,
 };
 
 Vue.createApp({
@@ -40,6 +41,7 @@ Vue.createApp({
       else if (!views[name] || name === "login" || name === "register") name = "home";
       else if (name.startsWith("admin-") && this.user.role !== "admin") name = "home";
       else if (name.startsWith("user-") && this.user.role !== "user") name = "home";
+      else if (name.startsWith("staff-") && this.user.role !== "staff") name = "home";
       this.view = name;
     },
     loggedIn({ token, user }) {

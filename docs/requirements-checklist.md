@@ -44,12 +44,12 @@ Every requirement from `problem-statement.md`. Mandatory unless the spec marks i
 | ID | Requirement | Type | Status | Notes |
 |---|---|---|---|---|
 | ST1 | Log in only after Admin creates them | Mandatory | tested | M4: Admin creates the account (role staff); registration can only make role user |
-| ST2 | Dashboard: assigned treks and registered users per trek | Mandatory | not started | |
-| ST3 | Update trek slots | Mandatory | not started | D-010, D-022 |
-| ST4 | Update trek status (Open / Closed) | Mandatory | not started | D-011, D-016 |
-| ST5 | View and manage participant list | Mandatory | not started | |
-| ST6 | Mark trek as started / completed | Mandatory | not started | D-009, D-016, D-033 |
-| ST7 | Only the assigned staff can manage a trek | Mandatory | not started | |
+| ST2 | Dashboard: assigned treks and registered users per trek | Mandatory | tested | |
+| ST3 | Update trek slots | Mandatory | tested | D-010, D-022 |
+| ST4 | Update trek status (Open / Closed) | Mandatory | tested | D-011, D-016 |
+| ST5 | View and manage participant list | Mandatory | tested | |
+| ST6 | Mark trek as started / completed | Mandatory | tested | D-009, D-016, D-033 |
+| ST7 | Only the assigned staff can manage a trek | Mandatory | tested | |
 
 ## User (trekker)
 | ID | Requirement | Type | Status | Notes |

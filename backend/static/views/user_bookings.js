@@ -7,6 +7,7 @@ const UserBookingsView = {
       success: "",
       busy: false,
       badges: { Booked: "text-bg-success", Cancelled: "text-bg-secondary", Completed: "text-bg-primary" },
+      trekBadges: { Pending: "text-bg-warning", Approved: "badge-approved", Open: "text-bg-success", Closed: "text-bg-secondary", Completed: "text-bg-primary" },
     };
   },
   computed: {
@@ -63,6 +64,7 @@ const UserBookingsView = {
                 <th>Dates</th>
                 <th>Booked on</th>
                 <th>Status</th>
+                <th>Trek status</th>
                 <th></th>
               </tr>
             </thead>
@@ -73,6 +75,7 @@ const UserBookingsView = {
                 <td class="text-nowrap">{{ booking.start_date }} to {{ booking.end_date }}</td>
                 <td class="text-nowrap">{{ booking.booking_date }}</td>
                 <td><span class="badge rounded-pill" :class="badges[booking.status]">{{ booking.status }}</span></td>
+                <td><span class="badge rounded-pill" :class="trekBadges[booking.trek_status]">{{ booking.trek_status }}</span></td>
                 <td class="text-end">
                   <button class="btn btn-sm btn-outline-danger" :disabled="busy" @click="cancel(booking)">Cancel</button>
                 </td>
@@ -96,6 +99,7 @@ const UserBookingsView = {
                 <th>Dates</th>
                 <th>Booked on</th>
                 <th>Status</th>
+                <th>Trek status</th>
               </tr>
             </thead>
             <tbody>
@@ -105,6 +109,7 @@ const UserBookingsView = {
                 <td class="text-nowrap">{{ booking.start_date }} to {{ booking.end_date }}</td>
                 <td class="text-nowrap">{{ booking.booking_date }}</td>
                 <td><span class="badge rounded-pill" :class="badges[booking.status]">{{ booking.status }}</span></td>
+                <td><span class="badge rounded-pill" :class="trekBadges[booking.trek_status]">{{ booking.trek_status }}</span></td>
               </tr>
             </tbody>
           </table>

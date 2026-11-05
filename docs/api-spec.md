@@ -46,10 +46,10 @@ Built in `backend/user.py`. All need role user: no token gives 401, admin or sta
 
 | Method and path | Request | Success | Errors | Frontend caller | Backend |
 |---|---|---|---|---|---|
-| `GET /api/user/treks` | none | 200 `{treks: [{id, name, location, difficulty, start_date, end_date, duration_days, available_slots, description, instructions}]}`, status Open, sorted by start date | none | `UserTreksView.load()` | `list_open_treks()` |
+| `GET /api/user/treks` | none | 200 `{treks: [{id, name, location, difficulty, status, start_date, end_date, duration_days, available_slots, description, instructions}]}`, status Open or Approved (M7: Approved is view only), sorted by start date | none | `UserTreksView.load()` | `list_open_treks()` |
 | `POST /api/user/treks/<id>/book` | none | 201 `{message}` "Trek booked"; Booked row inserted inside one `BEGIN IMMEDIATE` transaction | 404 `Trek not found`, 400 `This trek is not open for booking` (R2), 409 `You have already booked this trek` (R3), 409 `This trek is full` (R1) | `UserTreksView.book()` | `book_trek()` |
 | `POST /api/user/bookings/<id>/cancel` | none | 200 `{message}` "Booking cancelled"; status becomes Cancelled, row kept (R4) | 404 `Booking not found` (missing or not yours), 400 `Only a Booked booking can be cancelled` | `UserBookingsView.cancel()` | `cancel_booking()` |
-| `GET /api/user/bookings` | none | 200 `{bookings: [{id, status, booking_date, trek_name, location, start_date, end_date}]}`, newest first | none | `UserBookingsView.load()` | `list_my_bookings()` |
+| `GET /api/user/bookings` | none | 200 `{bookings: [{id, status, booking_date, trek_name, location, start_date, end_date, trek_status}]}`, newest first | none | `UserBookingsView.load()` | `list_my_bookings()` |
 
 ## Staff routes (M6, D-068, D-069)
 
@@ -66,3 +66,13 @@ Built in `backend/staff.py`. All need role staff: no token gives 401, admin or t
 | `POST /api/staff/treks/<id>/participants/<booking_id>/remove` | none | 200 `{message}` "Participant removed"; the booking becomes Cancelled, row kept (R4) | 404 `Trek not found`, 404 `Booking not found` (not a booking of that trek), 400 `Only a Booked booking can be removed` | `StaffTreksView.remove()` | `remove_participant()` |
 
 The request body is read with `get_json(silent=True) or {}` (D-058), so a missing body on slots or status gives 400, not 500. There are no date rules on start or complete.
+
+## Trekker profile route (M7, D-070, D-071)
+
+Built in `backend/user.py`. Needs role user: no token gives 401, admin or staff gives 403. The profile form loads its current values from the existing `GET /api/me`, so there is no get-profile route. M7 also changed the two M5 rows above (`GET /api/user/treks` adds `status` and Approved treks, `GET /api/user/bookings` adds `trek_status`). `book_trek()` is unchanged: an Approved trek still gives 400 `This trek is not open for booking`.
+
+| Method and path | Request | Success | Errors | Frontend caller | Backend |
+|---|---|---|---|---|---|
+| `PUT /api/user/profile` | `{name, phone?}` | 200 `{message}` "Profile updated"; updates the caller's own name and phone only; an empty or missing phone becomes null | 400 `Name is required` (missing, blank or not text), 400 `Phone must be text` | `UserProfileView.save()` | `update_profile()` |
+
+Frontend callers of the changed routes: `UserDashboardView` (`static/views/user_dashboard.js`, both list routes), `UserTreksView.load()`, `UserBookingsView.load()`.

@@ -61,6 +61,7 @@ Open http://127.0.0.1:5000 and register a trekker. Trek status Open is still set
 
 ## Changes
 - 2026-10-30: built.
+- 2026-11-05 (M7): `GET /api/user/treks` also lists Approved treks and returns `status`; `GET /api/user/bookings` returns `trek_status`. `book_trek` is unchanged, so an Approved trek still gives 400. The trekker home is now the dashboard (features/user-dashboard.md).
 
 ## Open questions
 None. The "Available treks" page still shows Book for a trek the user already booked; the server answers 409 "You have already booked this trek" and the alert shows it (recorded as D-067).

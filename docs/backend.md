@@ -15,8 +15,8 @@ Flat `backend/` folder (D-034). Folders are added in the milestone that first ne
 | `test_auth.py` | M2 | unittest tests for M2 (Flask test client). All tests: `python -m unittest` inside `backend/` |
 | `test_admin.py` | M3 | unittest tests for the admin trek routes (8 tests, temp database) |
 | `test_staff.py` | M4 | unittest tests for the staff routes and trek assignment (10 tests, temp database) |
-| `user.py` | M5 | Trekker routes: list Open treks, book (BEGIN IMMEDIATE, R1 to R3), cancel (R4), my bookings. See features/booking.md |
-| `test_user.py` | M5 | unittest tests for the trekker routes and booking rules (12 tests, temp database) |
+| `user.py` | M5, M7 | Trekker routes: list Open treks, book (BEGIN IMMEDIATE, R1 to R3), cancel (R4), my bookings. M7: the list also returns Approved treks with `status`, bookings carry `trek_status`, and `update_profile()` edits name and phone. See features/booking.md |
+| `test_user.py` | M5 | unittest tests for the trekker routes and booking rules (M5: 12 tests; M7: 7 more, 19 in all; temp database) |
 | `staff.py` | M6 | Staff routes: my treks, slots, Open or Closed, start, complete, participants, remove a participant. Every route finds the trek by id and assigned staff (ST7). See features/staff-treks.md |
 | `test_staff_treks.py` | M6 | unittest tests for the staff trek routes (13 tests, temp database) |
 | `requirements.txt` | M1 | `Flask==3.1.3` |
@@ -31,7 +31,7 @@ Still flat. One new file only when a milestone needs it. No services/, models/ o
 | File | Added in | Holds |
 |---|---|---|
 | `admin.py` | M3 built; M4, M8, M9 next | Admin routes: treks (M3, built), staff, users, stats, search, all bookings |
-| `user.py` | M5 built; M7, M8 next | Trekker routes: browse/search treks, book, cancel, history, profile |
+| `user.py` | M5, M7 built; M8 next | Trekker routes: browse/search treks, book, cancel, history, profile |
 | `staff.py` | M6 built | Staff routes: assigned treks, slots, Open/Closed, participants, started/completed |
 | `tasks.py` | M11 to M13 | Celery app and the three jobs (CSV export, daily reminder, monthly report) |
 

@@ -17,6 +17,8 @@ const views = {
   "admin-staff": AdminStaffView,
   "user-treks": UserTreksView,
   "user-bookings": UserBookingsView,
+  "user-dashboard": UserDashboardView,
+  "user-profile": UserProfileView,
   "staff-treks": StaffTreksView,
 };
 
@@ -42,6 +44,8 @@ Vue.createApp({
       else if (name.startsWith("admin-") && this.user.role !== "admin") name = "home";
       else if (name.startsWith("user-") && this.user.role !== "user") name = "home";
       else if (name.startsWith("staff-") && this.user.role !== "staff") name = "home";
+      // A trekker's home is the dashboard
+      if (name === "home" && this.user?.role === "user") name = "user-dashboard";
       this.view = name;
     },
     loggedIn({ token, user }) {
@@ -50,6 +54,10 @@ Vue.createApp({
       this.user = user;
       location.hash = "#/home";
       this.route();
+    },
+    userUpdated(user) {
+      localStorage.setItem("user", JSON.stringify(user));
+      this.user = user;
     },
     logout() {
       localStorage.clear();
@@ -68,6 +76,6 @@ Vue.createApp({
         </div>
       </div>
     </nav>
-    <component :is="current" :user="user" @logged-in="loggedIn" @logout="logout" />
+    <component :is="current" :user="user" @logged-in="loggedIn" @logout="logout" @user-updated="userUpdated" />
   `,
 }).mount("#app");

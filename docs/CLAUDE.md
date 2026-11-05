@@ -58,6 +58,7 @@ Repo paths. Project mirror: `docs/<name>.md` -> `claude/<name>.md`, `docs/featur
 | docs/features/treks.md | M3: admin trek routes and page, files explained, tests, viva questions | created |
 | docs/features/staff.md | M4: admin staff routes, trek assignment, shared sidebar, files explained, tests, viva questions | created |
 | docs/features/booking.md | M5: trekker open treks, booking rules (R1 to R4), my bookings, files explained, tests, viva questions | created |
+| docs/features/user-dashboard.md | M7: trekker dashboard, Approved treks view, profile edit, files explained, tests, viva questions | created |
 | docs/features/staff-treks.md | M6: staff trek routes and page (slots, Open/Closed, start, complete, participants), files explained, tests, viva questions | created |
 | docs/how-it-works.md | Plain-language tour of how the pieces connect and why (D-050, 46C) | created |
 | README.md | How to install, run and test (repo root, D-050, 46C) | created |

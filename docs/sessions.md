@@ -2,6 +2,20 @@
 
 One entry per session, newest first. Each entry: what was done, files changed, decisions, open questions, next step.
 
+## Session 8: 2026-11-05
+**Done**
+- Built M7 (trekker dashboard and profile, U3 to U5) only, on branch `m7-dashboard`. `user.py`: the open-trek list now includes Approved treks and a `status` field, bookings carry `trek_status`, and `PUT /api/user/profile` edits name and phone (own row only). `book_trek` unchanged, so an Approved trek still gives 400.
+- Frontend: `user_dashboard.js` (count cards, active treks, buttons), `user_profile.js` (loads `/api/me`, saves, navbar name updates through `user-updated` in app.js), status badges and "Not open yet" on Available treks, a Trek status column on My bookings. A trekker lands on the dashboard; the dead trekker buttons in home.js were removed.
+- 67 tests pass (60 existing plus 7 new in `test_user.py`, one old test renamed and extended). Browser check in headless Chrome at 1280 px and 390 px on throwaway databases: register, dashboard counts, Open and Approved cards, book, active trek with status, profile save, navbar name, reload persisted, spaces-only name rejected. No console errors. The admin and staff setup used the page's own api() calls. Delete not clicked, trekking.db not touched.
+- Wrote features/user-dashboard.md. Updated api-spec (two M5 rows changed, profile route added), booking.md, backend, frontend, CLAUDE index, requirements-checklist (U3 to U5 tested), decisions (D-070 final, D-071), plan (M7 done, Reviewed no).
+- Did not build CSV export (M11), search and filters (M8), or start M8. Not merged.
+
+**Files changed:** backend/user.py, backend/test_user.py, backend/static/app.js, backend/static/views/user_dashboard.js (new), user_profile.js (new), user_treks.js, user_bookings.js, home.js, backend/templates/index.html, docs (api-spec, backend, frontend, CLAUDE, requirements-checklist, decisions, plan, sessions, features/user-dashboard, features/booking).
+
+**Open questions:** none new. For the owner (D-071): the trekker dashboard does not check the token with `/api/me` the way the old home did.
+
+**Next step:** review M7, merge `m7-dashboard`, say "reviewed M7". M8 (search and filter) follows.
+
 ## Session 7: 2026-11-05
 **Done**
 - Built M6 (staff features, ST2 to ST7) only, on branch `m6-staff`. New `staff.py` with seven routes behind `login_required("staff")`: my treks, set slots (not below the Booked count), Open or Closed, start (closes an Open trek), complete (trek and Booked bookings in one commit), participants, remove a participant. Every route finds the trek by id and assigned staff, so a missing or someone else's trek gives 404 (ST7).

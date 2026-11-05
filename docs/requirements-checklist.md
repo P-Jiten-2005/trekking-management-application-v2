@@ -56,9 +56,9 @@ Every requirement from `problem-statement.md`. Mandatory unless the spec marks i
 |---|---|---|---|---|
 | U1 | Self-register | Mandatory | tested | M2 |
 | U2 | Log in | Mandatory | tested | M2 |
-| U3 | Edit profile | Mandatory | not started | D-031: name and phone |
-| U4 | Dashboard: available treks, booked treks, trek status | Mandatory | not started | |
-| U5 | View approved/open treks | Mandatory | not started | |
+| U3 | Edit profile | Mandatory | tested | D-031: name and phone |
+| U4 | Dashboard: available treks, booked treks, trek status | Mandatory | tested | |
+| U5 | View approved/open treks | Mandatory | tested | |
 | U6 | Search and filter treks by difficulty, location, duration | Mandatory | not started | D-028: duration derived from dates |
 | U7 | Book treks | Mandatory | tested | M5: book_trek with BEGIN IMMEDIATE, Open only (R2), one active booking (R3), slots (R1) |
 | U8 | View booking status | Mandatory | tested | M5: My bookings page, Active section with status badges |

@@ -14,7 +14,9 @@ One entry per session, newest first. Each entry: what was done, files changed, d
 
 **Open questions:** none new. For the owner (D-071): the trekker dashboard does not check the token with `/api/me` the way the old home did.
 
-**Next step:** review M7, merge `m7-dashboard`, say "reviewed M7". M8 (search and filter) follows.
+- Independent check: 67 tests pass; R2 still enforced for Approved treks; profile route writes only the caller's row. The owner said "reviewed M7" (2026-11-05); plan.md updated. D-071 left as built: the expired-token case is the same on every user page, so it is to be handled once for all pages in M14 (log out on a 401 in `api()`).
+
+**Next step:** merge `m7-dashboard`, then M8 design questions. M8 (search and filter) follows.
 
 ## Session 7: 2026-11-05
 **Done**

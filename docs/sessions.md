@@ -10,12 +10,13 @@ One entry per session, newest first. Each entry: what was done, files changed, d
 - Browser check notes: the first attempts failed on the check script, not the app (wait text for the register page). Fixed in the script only.
 - Wrote features/booking.md (includes the note that only staff set Open, in M6). Updated api-spec (M5 built, callers, exact messages), backend, frontend, CLAUDE index, requirements-checklist (U7, U8, U9, R1 to R4 tested; R3 note), decisions (D-067), plan (M5 done, Reviewed no).
 - Did not build the trekker dashboard, profile, search, CSV, payments, notifications, or anything from M6 (including setting Open).
+- The owner merged `m5-booking` into main and pushed (`85164b6`, `git fsck` clean), then said "reviewed M5" (2026-11-05); plan.md updated.
 
 **Files changed:** backend/user.py (new), backend/test_user.py (new), backend/app.py, backend/static/app.js, backend/static/views/user_treks.js (new), backend/static/views/user_bookings.js (new), backend/static/views/home.js, backend/templates/index.html, docs (api-spec, backend, frontend, CLAUDE, requirements-checklist, decisions, plan, sessions, features/booking, AUTOMATION_LOG).
 
 **Open questions:** none new. Noted for review (D-067): "Available treks" still shows Book for a trek already booked; the server refuses with 409 and the alert shows it.
 
-**Next step:** Review M5 (features/booking.md, user.py, user_bookings.js, and run it), then say "reviewed M5". The next milestone in batch 2 is M6 (staff features, including setting a trek to Open).
+**Next step:** M6 (staff features, including setting a trek to Open), the first item of batch 2. Its design questions are asked in chat before anything is built.
 
 ## Session 5: 2026-10-30
 **Done**

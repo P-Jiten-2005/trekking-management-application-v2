@@ -9,12 +9,13 @@ One entry per session, newest first. Each entry: what was done, files changed, d
 - 60 tests pass (47 existing plus 13 in `test_staff_treks.py`). Browser check in headless Chrome at 1280 px and 390 px on a throwaway database: staff opens the trek, slots saved, a trekker books, participant removed, start, complete, the trekker's History shows Completed, role guards. No console errors. The admin setup steps used the page's own api() calls, not the admin forms. Delete not clicked, trekking.db not touched.
 - Wrote features/staff-treks.md. Updated api-spec (M6 section), backend, frontend, CLAUDE index, requirements-checklist (ST2 to ST7 tested), decisions (D-068 final, D-069), plan (M6 done, Reviewed no).
 - Did not start M7 and did not merge.
+- Independent check: 60 tests pass. One race found in `set_slots` (count and UPDATE were separate steps, so a booking could land between them, R1); fixed with `BEGIN IMMEDIATE` before the count, commit `27ce90a`. The owner decided to leave the phone tables and Edit slots after Completed as they are (M14), then said "reviewed M6" (2026-11-05); plan.md updated.
 
 **Files changed:** backend/staff.py (new), backend/test_staff_treks.py (new), backend/app.py, backend/static/app.js, backend/static/views/staff_treks.js (new), backend/static/views/home.js, backend/templates/index.html, docs (api-spec, backend, frontend, CLAUDE, requirements-checklist, decisions, plan, sessions, features/staff-treks).
 
 **Open questions:** none new. For the owner (D-069): Edit slots is shown for every status; on a phone the tables scroll sideways so the action buttons are off-screen until scrolled.
 
-**Next step:** review M6, merge `m6-staff` into main, say "reviewed M6". M7 (user dashboard and profile) follows.
+**Next step:** merge `m6-staff` into main and push. Then M7 (user dashboard and profile), the second item of batch 2; its design questions are asked in chat first.
 
 ## Session 6: 2026-10-30
 **Done**
